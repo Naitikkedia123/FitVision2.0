@@ -25,11 +25,11 @@ Set these variables in Render during Blueprint creation:
 | --- | --- | --- |
 | `SUPABASE_URL` | Yes | Supabase project URL |
 | `SUPABASE_PUBLISHABLE_KEY` | Yes | Supabase public client key |
-| `FITVISION_APP_URL` | Yes | Exact public Render URL, including `https://`; used for OAuth and password-reset redirects |
+| `FITVISION_APP_URL` | Yes | Set automatically from Render's public service URL; used for OAuth and password-reset redirects |
 | `GROQ_API_KEY` | No | Enables the optional Groq-powered AI coach; fallback coaching works without it |
 
-The Blueprint sets `FITVISION_MODELS_DIR` to `/var/data/models`. `FITVISION_MODEL_REPO_ID` and `FITVISION_MODEL_REVISION` have pinned defaults in the code and do not need to be configured. The app runtime does not need `SUPABASE_SECRET_KEY`; that server-only key is used by the manual database seed script and must not be added to the web service.
+The Blueprint sets `FITVISION_MODELS_DIR` to `/var/data/models` and derives `FITVISION_APP_URL` from Render's `RENDER_EXTERNAL_URL`. `FITVISION_MODEL_REPO_ID` and `FITVISION_MODEL_REVISION` have pinned defaults in the code and do not need to be configured. The app runtime does not need `SUPABASE_SECRET_KEY`; that server-only key is used by the manual database seed script and must not be added to the web service.
 
 Before production, rotate any previously exposed Supabase credentials. In Supabase Auth, add the deployed Render URL to the allowed redirect URLs. Configure the Google OAuth provider callback in Google Cloud to use the Supabase Auth callback URL, and verify email confirmation and password recovery redirects against the deployed app URL.
 
-Creating and verifying the Render service, entering environment values, and configuring the Supabase and Google OAuth dashboards are manual steps. Publishing this repository does not create a Render service.
+After creating the Render service, add its generated URL to Supabase Auth's allowed redirect URLs and configure the Google OAuth provider. Publishing this repository does not create a Render service.

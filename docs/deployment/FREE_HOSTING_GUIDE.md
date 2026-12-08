@@ -18,7 +18,7 @@ Required:
 
 - `SUPABASE_URL`
 - `SUPABASE_PUBLISHABLE_KEY`
-- `FITVISION_APP_URL` (the exact public Render URL, including `https://`)
+- `FITVISION_APP_URL` (set automatically by the Blueprint from Render's public service URL)
 
 Optional:
 
@@ -28,4 +28,4 @@ The app does not need `SUPABASE_SECRET_KEY` at runtime. It is only used by the m
 
 ## OAuth setup
 
-After creating the Render service, copy its public URL into `FITVISION_APP_URL`. Add that URL (and the app's callback paths as needed) to Supabase Auth's redirect URL allowlist. In Google Cloud, keep the OAuth redirect URI pointed at the Supabase Auth callback endpoint. Verify signup confirmation and password recovery with the deployed URL before production use.
+The Blueprint derives `FITVISION_APP_URL` from Render's public service URL. Add that URL (and the app's callback paths as needed) to Supabase Auth's redirect URL allowlist. In Google Cloud, keep the OAuth redirect URI pointed at the Supabase Auth callback endpoint. Verify signup confirmation and password recovery with the deployed URL before production use.

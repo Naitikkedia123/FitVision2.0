@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: fitvision2-0
+    runtime: python
+    plan: 1c-2g
+    region: singapore
+    branch: main
+    autoDeployTrigger: commit
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
+    startCommand: streamlit run app/main.py --server.address 0.0.0.0 --server.port $PORT --server.headless true
+    healthCheckPath: /_stcore/health
+    disk:
+      name: fitvision-model-cache
+      mountPath: /var/data
+      sizeGB: 6
+    envVars:
+      - key: FITVISION_MODELS_DIR
+        value: /var/data/models
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_PUBLISHABLE_KEY
+        sync: false
+      - key: FITVISION_APP_URL
+        sync: false

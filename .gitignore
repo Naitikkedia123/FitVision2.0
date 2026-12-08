@@ -1,0 +1,60 @@
+# Secrets and local environment configuration (all nesting levels)
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+**/secrets.toml
+.streamlit/secrets.toml
+
+# Python bytecode, test and tool caches
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.pytest_tmp/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+htmlcov/
+
+# Virtual environments
+venv/
+.venv/
+.venv_*/
+env/
+ENV/
+
+# Local databases, runtime data and logs
+*.db
+*.sqlite
+*.sqlite3
+*.log
+tmp/
+temp/
+qa_screenshots/
+
+# Downloaded model weights and Hugging Face caches
+*.joblib
+*.task
+*.pkl
+*.pickle
+*.onnx
+**/.cache/
+**/huggingface/
+
+# Generated training exports (source generators and tests remain tracked)
+fitness_predictor/data/training/*.csv
+
+# Build outputs and editor/OS files
+build/
+dist/
+*.egg-info/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

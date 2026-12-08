@@ -14,8 +14,17 @@ toolbarMode = "minimal"
 headless = true
 enableCORS = true
 enableXsrfProtection = true
-corsAllowedOrigins = ["https://fitvision2-0.onrender.com"]
-allowedHosts = ["https://fitvision-ai-gym.streamlit.app", "localhost", "127.0.0.1", "0.0.0.0"]
+corsAllowedOrigins = [
+    "https://fitvision2-0.onrender.com",
+    "https://fitvision-ai-gym.streamlit.app"
+]
+allowedHosts = [
+    "fitvision2-0.onrender.com",
+    "fitvision-ai-gym.streamlit.app",
+    "localhost",
+    "127.0.0.1",
+    "0.0.0.0"
+]
 
 [browser]
 gatherUsageStats = false
